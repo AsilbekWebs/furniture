@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ furniture.title }} — Tahrirlash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:      #0d0d0b;
+            --surface: #141410;
+            --card:    #1a1a15;
+            --border:  #2a2a22;
+            --gold:    #c9a84c;
+            --cream:   #f0e8d5;
+            --muted:   #7a7a68;
+            --radius:  12px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg); color: var(--cream); min-height: 100vh;
+        }
+
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; height: 64px;
+            background: rgba(13,13,11,0.9);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem; font-weight: 700;
+            color: var(--gold); text-decoration: none;
+        }
+        .nav-brand span { color: var(--cream); }
+
+        .page { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            color: var(--muted); text-decoration: none;
+            font-size: 0.875rem; margin-bottom: 32px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--cream); }
+
+        .eyebrow {
+            font-size: 0.72rem; font-weight: 500;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--gold); margin-bottom: 6px;
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem; font-weight: 600;
+            color: var(--cream); line-height: 1.1;
+        }
+        .subtitle {
+            color: var(--muted); font-size: 0.9rem; margin-top: 6px; margin-bottom: 32px;
+        }
+
+        .form-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+        }
+
+        .form-card p { margin-bottom: 20px; }
+
+        .form-card label {
+            display: block;
+            font-size: 0.78rem; font-weight: 500;
+            letter-spacing: 0.07em; text-transform: uppercase;
+            color: var(--muted); margin-bottom: 7px;
+        }
+
+        .form-card input[type="text"],
+        .form-card input[type="number"],
+        .form-card input[type="file"],
+        .form-card select,
+        .form-card textarea {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 11px 14px;
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.925rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-card input:focus,
+        .form-card select:focus,
+        .form-card textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+        }
+        .form-card select option { background: var(--surface); }
+        .form-card input[type="file"] { color: var(--muted); cursor: pointer; }
+
+        .form-card ul.errorlist { list-style: none; margin-top: 6px; }
+        .form-card ul.errorlist li {
+            font-size: 0.8rem; color: #e88;
+            padding: 5px 12px; background: #2a1010;
+            border-radius: 6px; border-left: 3px solid #c0392b;
+        }
+        .form-card .helptext,
+        .form-card span.helptext {
+            display: block; font-size: 0.78rem;
+            color: var(--muted); margin-top: 5px;
+        }
+        .form-card p a { color: var(--gold); }
+        .form-card p img {
+            border-radius: 8px; margin-top: 8px;
+            max-width: 100px; border: 1px solid var(--border);
+        }
+
+        .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+        .form-actions { display: flex; gap: 12px; align-items: center; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 11px 24px; border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem; font-weight: 500;
+            text-decoration: none; cursor: pointer; border: none;
+            transition: all 0.2s;
+        }
+        .btn-primary { background: var(--gold); color: #0d0d0b; }
+        .btn-primary:hover { background: #d4b05c; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(201,168,76,0.25); }
+        .btn-ghost {
+            background: transparent; color: var(--muted);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { color: var(--cream); border-color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a class="nav-brand" href="{% url 'list' %}">Mebel<span>Shop</span></a>
+</nav>
+
+<div class="page">
+
+    <a href="{% url 'detail' furniture.pk %}" class="back-link">← Batafsil sahifaga qaytish</a>
+
+    <div class="eyebrow">Tahrirlash</div>
+    <h1>Ma'lumotlarni yangilash</h1>
+    <p class="subtitle">"{{ furniture.title }}" mebelini tahrirlayapsiz</p>
+
+    <div class="form-card">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="divider"></div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">💾 Saqlash</button>
+                <a href="{% url 'detail' furniture.pk %}" class="btn btn-ghost">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>
